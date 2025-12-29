@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hadiah Romantis untuk Araa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ffe6f2 0%, #ffcce6 100%);
+            color: #a64d79;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 30px 0 20px;
+            animation: fadeIn 2s ease-out;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #d81b60;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .heart {
+            color: #ff4081;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        .intro {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            padding: 0 15px;
+            animation: fadeIn 3s ease-out;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(214, 28, 97, 0.15);
+            animation: slideUp 2s ease-out;
+            position: relative;
+            overflow: hidden;
+            border: 5px dashed #f8bbd9;
+        }
+        
+        .message-box {
+            padding: 25px;
+            background: linear-gradient(to right, #fff0f7, #fff);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            border-left: 8px solid #f06292;
+        }
+        
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #c2185b;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .highlight {
+            color: #d81b60;
+            font-weight: bold;
+            font-style: italic;
+        }
+        
+        /* Interactive Section */
+        .interactive-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+        }
+        
+        .flower-btn {
+            background: linear-gradient(to bottom, #f48fb1, #d81b60);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px 0;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .flower-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(216, 27, 96, 0.6);
+            background: linear-gradient(to bottom, #f8bbd9, #c2185b);
+        }
+        
+        .flower-btn:active {
+            transform: translateY(0);
+        }
+        
+        .secret-message {
+            background-color: #fce4ec;
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 1.5s ease-out;
+            border: 3px dotted #f48fb1;
+        }
+        
+        .secret-message h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ad1457;
+            margin-bottom: 15px;
+        }
+        
+        .love-counter {
+            background-color: #f8bbd9;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .counter-number {
+            font-size: 2.5rem;
+            color: #d81b60;
+            display: inline-block;
+            margin: 0 10px;
+        }
+        
+        /* Final Bouquet Section */
+        .final-bouquet {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #d81b60 0%, #ad1457 100%);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 20;
+        }
+        
+        .bouquet-content {
+            transition: all 1s ease-out;
+            transform: scale(0.5);
+            opacity: 0;
+        }
+        
+        .bouquet-content.show {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .bouquet-flower {
+            font-size: 6rem;
+            margin-bottom: 30px;
+            animation: bouquetBounce 3s ease-in-out infinite;
+        }
+        
+        .bouquet-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: #ffeb3b;
+        }
+        
+        .bouquet-message {
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .bouquet-message p {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .bouquet-hearts {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .bouquet-button {
+            padding: 15px 40px;
+            background: white;
+            color: #d81b60;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .bouquet-button:hover {
+            background: #fff8e1;
+            transform: translateY(-5px);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            font-size: 1.1rem;
+            color: #880e4f;
+            animation: fadeIn 4s ease-out;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.3); }
+            10% { transform: scale(1.1); }
+            15% { transform: scale(1.4); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        @keyframes bouquetBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+        
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Flower Elements */
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+            z-index: 1;
+            opacity: 0;
+            animation: fall linear forwards;
+            user-select: none;
+            pointer-events: none;
+        }
+        
+        .interactive-flower {
+            position: absolute;
+            font-size: 2.5rem;
+            cursor: pointer;
+            z-index: 5;
+            transition: transform 0.5s ease;
+        }
+        
+        .interactive-flower:hover {
+            transform: scale(1.5) rotate(20deg);
+        }
+        
+        .confetti-heart {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            animation: confettiFall linear infinite;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.2rem; }
+            .main-content { padding: 20px; }
+            .flower-btn { padding: 15px 30px; font-size: 1.2rem; }
+            .counter-number { font-size: 2rem; }
+            .bouquet-title { font-size: 3rem; }
+            .bouquet-flower { font-size: 4rem; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            .intro { font-size: 1.1rem; }
+            p { font-size: 1.1rem; }
+            .container { padding: 15px; }
+            .bouquet-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Untuk <span class="highlight">Araa</span>, Cintaku <span class="heart">❤</span></h1>
+            <div class="intro">
+                <p>Halaman spesial ini dibuat hanya untuk kamu, sayangku. Setiap bunga di sini adalah simbol cintaku padamu.</p>
+            </div>
+        </header>
+        
+        <main>
+            <div class="main-content">
+                <div class="message-box">
+                    <h2>Surat Cinta Kecilku</h2>
+                    <p>Sayangku <span class="highlight">Araa</span>,</p>
+                    <p>Setiap hari bersamamu adalah halaman baru dalam buku cerita terindah yang pernah kutulis. Kamu membuat hidupku penuh warna, tawa, dan cinta yang tak terbatas.</p>
+                    <p>Aku masih ingat setiap momen lucu kita, saat kita tertawa sampai perut sakit, atau ketika kamu melakukan hal-hal menggemaskan yang hanya kamu yang bisa lakukan.</p>
+                    <p>Di dunia yang luas ini, aku bersyukur sekali menemukanmu. Kamu adalah bunga terindah di taman hidupku, dan aku berjanji akan selalu merawatmu dengan segenap cinta yang aku miliki.</p>
+                    <p>Terima kasih sudah menjadi <span class="highlight">Araa</span> yang luar biasa, perempuan yang membuat jantungku berdetak lebih cepat setiap kali melihat senyumanmu.</p>
+                    <p style="text-align: right; font-style: italic;">Dengan cinta yang tak terhingga,<br><span class="highlight">Dari seseorang yang sangat mencintaimu</span></p>
+                </div>
+                
+                <div class="interactive-section">
+                    <h2>Kejutan Interaktif!</h2>
+                    <button class="flower-btn" id="flowerBtn">
+                        <span>💖</span> Klik untuk Kirim Bunga Cinta <span>💖</span>
+                    </button>
+                    
+                    <button class="flower-btn" id="secretBtn">
+                        <span>🌸</span> Buka Pesan Rahasia <span>🌸</span>
+                    </button>
+                    
+                    <button class="flower-btn" id="bouquetBtn">
+                        <span>💐</span> Buka Karangan Bunga Akhir <span>💐</span>
+                    </button>
+                    
+                    <div class="secret-message" id="secretMessage">
+                        <h3>RAHASIA TERDALAM</h3>
+                        <p>Aku punya rahasia kecil, sayang... <span class="highlight">Aku lebih mencintaimu hari ini daripada kemarin, tapi tidak sebanyak besok!</span> 😊</p>
+                        <p>Setiap kali memikirkanmu, wajahku langsung tersenyum sendiri. Kamu adalah sumber kebahagiaanku, Araa!</p>
+                        <p style="font-size: 1.5rem; margin-top: 15px;">💕 Kamu adalah duniaku 💕</p>
+                    </div>
+                    
+                    <div class="love-counter">
+                        <p>Cinta yang aku rasakan untukmu setara dengan:</p>
+                        <p><span class="counter-number" id="loveCounter">0</span> bunga mawar</p>
+                        <p><small>(Klik tombol di atas untuk menambah jumlahnya!)</small></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Halaman ini dibuat dengan seluruh cinta di hatiku untuk Araa.</p>
+            <p>Setiap kode, setiap warna, setiap animasi adalah ungkapan cintaku padamu.</p>
+            <p style="margin-top: 15px; font-size: 1.4rem;">💝 Aku akan selalu mencintaimu, Araa! 💝</p>
+        </footer>
+    </div>
+    
+    <!-- Final Bouquet Section -->
+    <div class="final-bouquet" id="finalBouquet">
+        <div class="bouquet-content" id="bouquetContent">
+            <div class="bouquet-flower">
+                💐
+            </div>
+            
+            <h1 class="bouquet-title">Untuk Araa Tercinta</h1>
+            
+            <div class="bouquet-message">
+                <p>Terima kasih sudah mau main sejauh ini. Kamu adalah alasan aku tersenyum setiap hari.</p>
+                
+                <div class="bouquet-hearts">
+                    <div class="heart-icon">❤️</div>
+                    <div class="heart-icon">💖</div>
+                    <div class="heart-icon">💕</div>
+                </div>
+                
+                <p style="font-size: 1.8rem; font-weight: bold; letter-spacing: 2px;">
+                    S.A.Y.A.N.G  A.R.A.A  S.E.L.A.L.U
+                </p>
+            </div>
+            
+            <button class="bouquet-button" id="restartBtn">
+                <span>✨</span> Ulangi Keajaiban Cinta <span>✨</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inisialisasi ikon lucide
+            lucide.createIcons();
+            
+            // Elemen DOM
+            const flowerBtn = document.getElementById('flowerBtn');
+            const secretBtn = document.getElementById('secretBtn');
+            const bouquetBtn = document.getElementById('bouquetBtn');
+            const secretMessage = document.getElementById('secretMessage');
+            const loveCounter = document.getElementById('loveCounter');
+            const finalBouquet = document.getElementById('finalBouquet');
+            const bouquetContent = document.getElementById('bouquetContent');
+            const restartBtn = document.getElementById('restartBtn');
+            const body = document.body;
+            
+            let flowerCount = 0;
+            const interactiveFlowers = [];
+            
+            // Array emoji bunga
+            const flowerEmojis = ['🌹', '🌸', '🌺', '💐', '🌷', '🥀', '🌼', '💖', '💕', '💓'];
+            const heartEmojis = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💖', '💗', '💓', '💞', '💕', '💘'];
+            
+            // Fungsi untuk membuat bunga jatuh
+            function createFallingFlower() {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                flower.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+                
+                // Posisi acak di atas layar
+                const startPosX = Math.random() * window.innerWidth;
+                flower.style.left = `${startPosX}px`;
+                flower.style.top = '-50px';
+                
+                // Warna acak dalam nuansa pink
+                const pinkShades = ['#ffcdd2', '#f8bbd9', '#f48fb1', '#f06292', '#ec407a', '#e91e63', '#d81b60', '#c2185b', '#ad1457'];
+                flower.style.color = pinkShades[Math.floor(Math.random() * pinkShades.length)];
+                
+                // Ukuran acak
+                const size = Math.random() * 30 + 20;
+                flower.style.fontSize = `${size}px`;
+                
+                // Durasi dan delay animasi acak
+                const duration = Math.random() * 5 + 5;
+                const delay = Math.random() * 2;
+                
+                flower.style.animation = `fall ${duration}s linear ${delay}s forwards`;
+                
+                // Tambahkan ke body
+                body.appendChild(flower);
+                
+                // Hapus bunga setelah animasi selesai
+                setTimeout(() => {
+                    flower.remove();
+                }, (duration + delay) * 1000);
+                
+                return flower;
+            }
+            
+            // Fungsi untuk membuat bunga interaktif
+            function createInteractiveFlower(x, y) {
+                const flower = document.createElement('div');
+                flower.classList.add('interactive-flower');
+                flower.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+                
+                // Posisi di tempat diklik
+                flower.style.left = `${x}px`;
+                flower.style.top = `${y}px`;
+                
+                // Warna acak dalam nuansa pink
+                const pinkShades = ['#ffcdd2', '#f8bbd9', '#f48fb1', '#f06292', '#ec407a', '#e91e63', '#d81b60', '#c2185b', '#ad1457'];
+                flower.style.color = pinkShades[Math.floor(Math.random() * pinkShades.length)];
+                
+                // Animasi mengambang
+                flower.style.animation = `float 3s ease-in-out infinite`;
+                
+                // Tambahkan ke body
+                body.appendChild(flower);
+                interactiveFlowers.push(flower);
+                
+                // Batasi jumlah bunga interaktif
+                if (interactiveFlowers.length > 15) {
+                    const oldFlower = interactiveFlowers.shift();
+                    oldFlower.remove();
+                }
+                
+                return flower;
+            }
+            
+            // Fungsi untuk membuat confetti hati
+            function createConfettiHearts(count) {
+                for (let i = 0; i < count; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('confetti-heart');
+                    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                    
+                    // Posisi acak
+                    const startPosX = Math.random() * window.innerWidth;
+                    heart.style.left = `${startPosX}px`;
+                    heart.style.top = '-50px';
+                    
+                    // Ukuran acak
+                    const size = Math.random() * 30 + 20;
+                    heart.style.fontSize = `${size}px`;
+                    
+                    // Warna acak
+                    const colors = ['#ff4081', '#f48fb1', '#f06292', '#ec407a', '#e91e63', '#d81b60', '#c2185b'];
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    // Animasi acak
+                    const duration = 5 + Math.random() * 10;
+                    const delay = Math.random() * 5;
+                    const speed = Math.random() * 2 + 1;
+                    
+                    heart.style.animation = `confettiFall ${duration}s linear ${delay}s infinite`;
+                    heart.style.animationDuration = `${duration / speed}s`;
+                    
+                    // Tambahkan ke bouquet
+                    finalBouquet.appendChild(heart);
+                    
+                    // Hapus setelah beberapa saat
+                    setTimeout(() => {
+                        heart.remove();
+                    }, (duration + delay) * 1000);
+                }
+            }
+            
+            // Event listener untuk tombol bunga
+            flowerBtn.addEventListener('click', function() {
+                // Tambah counter
+                flowerCount += 10;
+                loveCounter.textContent = flowerCount;
+                
+                // Buat 10 bunga jatuh
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        createFallingFlower();
+                    }, i * 200);
+                }
+                
+                // Animasi tombol
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+                
+                // Tampilkan pesan lucu acak
+                const messages = [
+                    "Wah, Araa dapat bunga lagi! 💐",
+                    "Bunga-bunga ini mewakili senyumanmu yang indah! 😊",
+                    "Satu bunga untuk setiap alasan aku mencintaimu! 🌹",
+                    "Bunga untuk perempuan tercantum di dunia! 🌸",
+                    "Araa layak mendapat semua bunga di dunia! 💖"
+                ];
+                
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                showTemporaryMessage(randomMessage);
+            });
+            
+            // Event listener untuk tombol rahasia
+            secretBtn.addEventListener('click', function() {
+                // Toggle pesan rahasia
+                if (secretMessage.style.display === 'block') {
+                    secretMessage.style.display = 'none';
+                    this.innerHTML = '<span>🌸</span> Buka Pesan Rahasia <span>🌸</span>';
+                } else {
+                    secretMessage.style.display = 'block';
+                    this.innerHTML = '<span>🔒</span> Tutup Pesan Rahasia <span>🔒</span>';
+                    
+                    // Buat bunga interaktif di sekitar pesan rahasia
+                    const rect = secretMessage.getBoundingClientRect();
+                    for (let i = 0; i < 5; i++) {
+                        const x = rect.left + Math.random() * rect.width;
+                        const y = rect.top + Math.random() * rect.height;
+                        createInteractiveFlower(x, y);
+                    }
+                }
+                
+                // Animasi tombol
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+            
+            // Event listener untuk tombol bouquet
+            bouquetBtn.addEventListener('click', function() {
+                // Sembunyikan konten utama
+                document.querySelector('.container').style.display = 'none';
+                
+                // Tampilkan bouquet
+                finalBouquet.style.display = 'flex';
+                
+                // Trigger animasi bouquet setelah delay kecil
+                setTimeout(() => {
+                    bouquetContent.classList.add('show');
+                    
+                    // Buat confetti hati
+                    createConfettiHearts(50);
+                    
+                    // Buat confetti terus menerus
+                    setInterval(() => {
+                        createConfettiHearts(5);
+                    }, 1000);
+                }, 100);
+                
+                // Animasi tombol
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+            
+            // Event listener untuk tombol restart
+            restartBtn.addEventListener('click', function() {
+                // Sembunyikan bouquet
+                bouquetContent.classList.remove('show');
+                
+                setTimeout(() => {
+                    finalBouquet.style.display = 'none';
+                    
+                    // Tampilkan konten utama
+                    document.querySelector('.container').style.display = 'block';
+                    
+                    // Reset counter
+                    flowerCount = 0;
+                    loveCounter.textContent = flowerCount;
+                }, 500);
+                
+                // Animasi tombol
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+            
+            // Event listener untuk klik di mana saja untuk membuat bunga interaktif
+            body.addEventListener('click', function(e) {
+                // Hindari membuat bunga saat mengklik tombol
+                if (e.target.closest('button')) return;
+                
+                // Buat bunga interaktif di posisi klik
+                createInteractiveFlower(e.clientX, e.clientY);
+                
+                // Putar bunga yang diklik
+                const allFlowers = document.querySelectorAll('.interactive-flower');
+                allFlowers.forEach(flower => {
+                    if (flower === e.target) {
+                        flower.style.transform = 'scale(1.8) rotate(45deg)';
+                        setTimeout(() => {
+                            flower.style.transform = '';
+                        }, 500);
+                    }
+                });
+            });
+            
+            // Fungsi untuk menampilkan pesan sementara
+            function showTemporaryMessage(message) {
+                // Hapus pesan sebelumnya jika ada
+                const existingMessage = document.querySelector('.temp-message');
+                if (existingMessage) existingMessage.remove();
+                
+                // Buat elemen pesan
+                const messageEl = document.createElement('div');
+                messageEl.classList.add('temp-message');
+                messageEl.textContent = message;
+                messageEl.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: linear-gradient(to right, #f8bbd9, #f48fb1);
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 50px;
+                    font-weight: bold;
+                    font-size: 1.2rem;
+                    z-index: 1000;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                    animation: fadeIn 0.5s ease-out;
+                `;
+                
+                // Tambahkan ke body
+                body.appendChild(messageEl);
+                
+                // Hapus setelah 3 detik
+                setTimeout(() => {
+                    messageEl.style.animation = 'fadeOut 0.5s ease-out forwards';
+                    setTimeout(() => {
+                        messageEl.remove();
+                    }, 500);
+                }, 3000);
+            }
+            
+            // Buat beberapa bunga jatuh saat halaman dimuat
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    createFallingFlower();
+                }, i * 500);
+            }
+            
+            // Tambahkan bunga interaktif awal
+            setTimeout(() => {
+                for (let i = 0; i < 5; i++) {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createInteractiveFlower(x, y);
+                }
+            }, 1000);
+            
+            // Tambahkan style untuk fadeOut
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeOut {
+                    from { opacity: 1; transform: translateX(-50%) translateY(0); }
+                    to { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+                }
+                
+                .heart-icon {
+                    font-size: 2.5rem;
+                    animation: bouquetBounce 2s ease-in-out infinite;
+                }
+                
+                .heart-icon:nth-child(1) {
+                    animation-delay: 0s;
+                }
+                
+                .heart-icon:nth-child(2) {
+                    animation-delay: 0.2s;
+                }
+                
+                .heart-icon:nth-child(3) {
+                    animation-delay: 0.4s;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Pesan selamat datang
+            setTimeout(() => {
+                showTemporaryMessage("Selamat datang, Araa! 💖 Website ini dibuat khusus untukmu!");
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
